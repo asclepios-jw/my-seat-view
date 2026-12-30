@@ -2,7 +2,8 @@
 const HEAD = .1, TOP = .13; // 머리의 반지름, 눈에서 정수리까지
 function list(H) { const S = []; for (const [f, b, r, z, N, X, D] of H.rows) N.forEach((n, i) => S.push({ f, b, r, n, x: X[i], d: D[i], z, i: S.length })); return S; }
 // 위층 앞끝은 첫 줄을 따라 휜다: 1m 칸마다 그 층의 가장 앞자리. 돌려주는 값은 x에서의 첫 줄까지 거리
-function edges(H, S) { const E = {}; for (const f of new Set(S.map(s => s.f))) { const m = new Map(); for (const s of S) if (s.f === f && !s.r.startsWith('OP')) { const k = Math.round(s.x); m.set(k, Math.min(m.get(k) ?? 99, s.d)); } const K = [...m.keys()].sort((a, b) => a - b); E[f] = x => { const c = Math.max(K[0], Math.min(K[K.length - 1], x)), i = Math.max(0, K.findIndex(k => k >= c)), a = K[Math.max(0, i - 1)], b = K[i]; return a === b ? m.get(b) : m.get(a) + (m.get(b) - m.get(a)) * (c - a) / (b - a); }; } return E; }
+function edges(H, S) { const E = {}; for (const f of new Set(S.map(s => s.f))) { const P = H.front?.[f]; if (P) { E[f] = x => { const i = Math.max(1, P.findIndex(q => q[0] >= x)), [a, b] = [P[i - 1], P[i]], t = Math.max(0, Math.min(1, (x - a[0]) / (b[0] - a[0]))); return a[1] + (b[1] - a[1]) * t; }; continue; } // 난간의 자리가 도면에 있으면 그대로 쓴다
+ const m = new Map(); for (const s of S) if (s.f === f && !s.r.startsWith('OP')) { const k = Math.round(s.x); m.set(k, Math.min(m.get(k) ?? 99, s.d)); } const K = [...m.keys()].sort((a, b) => a - b); E[f] = x => { const c = Math.max(K[0], Math.min(K[K.length - 1], x)), i = Math.max(0, K.findIndex(k => k >= c)), a = K[Math.max(0, i - 1)], b = K[i]; return a === b ? m.get(b) : m.get(a) + (m.get(b) - m.get(a)) * (c - a) / (b - a); }; } return E; }
 const apron = (H, e) => e.r.startsWith('OP') ? H.apop ?? H.apron : H.apron; // 피트석을 놓는 날에는 무대 앞끝이 뒤로 물러난다
 // 무대에서 볼 곳: 폭의 84%, 무대 틀 앞 1m부터 안쪽 9m까지
 function spots(H) { const o = []; for (const x of [-.42, -.28, -.14, 0, .14, .28, .42]) for (const d of [1, -1, -3, -5, -7, -9]) o.push([x * H.w, d]); return o; }
