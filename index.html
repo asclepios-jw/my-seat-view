@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>내 자리의 무대</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>내 자리의 무대</h1><p id="say" aria-live="polite"></p></header>
+<div id="hall" role="group" aria-label="극장"></div>
+<section id="stage"><canvas id="view" tabindex="0" role="img" aria-labelledby="say"></canvas><p id="tip">끌면 고개를 돌립니다</p></section>
+<div id="bar"><div role="group" aria-label="공연" id="show"><button type="button" data-g="musical">뮤지컬</button><button type="button" data-g="ballet">발레</button><button type="button" data-g="play">연극</button></div><div role="group" aria-label="눈" id="zoom"><button type="button" data-z="1">맨눈</button><button type="button" data-z="3">오페라글라스 3배</button><button type="button" data-z="8">쌍안경 8배</button></div></div>
+<main>
+  <section id="map"><h2>자리를 눌러 보십시오</h2><div id="tint" role="group" aria-label="색으로 볼 것"></div><div id="floors"></div><p id="legend"></p></section>
+  <aside><h2 id="seat"></h2><dl id="facts"></dl><p id="why"></p><p id="src"></p></aside>
+</main>
+<footer><h2>얼마나 믿을 수 있나요</h2>
+  <ul><li>실제 사진이 아니라 셈해서 그린 모습입니다. 무대 장치와 배우는 크기를 가늠하기 위한 모형이고, 실제 공연의 무대와 다릅니다.</li><li>좌석의 자리는 극장이 공개한 좌석표 그림에서 하나씩 찾아 옮겼습니다. 해오름극장은 공식 단면도에서 줄마다의 눈높이를 쟀고, 샤롯데씨어터는 극장이 공개한 시야 사진 몇 장에서 대략 거꾸로 구했습니다. 예술의전당 두 극장은 1층 뒤쪽의 기울기와 2층부터의 높이가 공개되지 않아 어림했습니다.</li><li>가림은 앞자리에 모두 사람이 앉고 키가 같다고 보고 셈했습니다. 무대 위 42곳을 골라, 거기 선 사람의 발과 얼굴까지 곧은 줄을 그어 막히는지 보았습니다.</li><li>공연마다 무대를 좁히거나 앞자리를 빼기도 합니다. 표를 사기 전에는 예매처의 시야 제한 안내를 꼭 확인하십시오.</li></ul>
+  <p>무대 틀의 크기: 전용석, <a href="https://doi.org/10.14774/JKIID.2016.25.4.068">공연장 무대공간 구성요소의 특성에 관한 연구</a> (2016). 좌석표와 도면: <a href="https://www.ntok.go.kr/ntok/cm/cntnts/cntntsView.do?mi=21226&cntntsId=2541">국립극장</a>, <a href="https://www.charlottetheater.co.kr/stage/seat_guide.asp">샤롯데씨어터</a>, <a href="https://www.sac.or.kr/site/main/content/operaTheater">예술의전당</a>. 이 페이지는 극장들과 관계가 없습니다.</p></footer>
+<script src="vendor/three.js"></script><script src="theaters.js"></script><script src="sight.js"></script><script src="scene.js"></script><script src="app.js"></script>
+</body>
+</html>
