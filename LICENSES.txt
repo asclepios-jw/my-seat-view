@@ -3,9 +3,15 @@
 1. 좌석의 자리와 극장의 치수 (theaters.js)
    국립극장, 샤롯데씨어터, 예술의전당이 누구나 볼 수 있게 공개한 좌석표와 도면에서 좌표와 길이만 재어 옮겼다. 좌석표 그림, 도면, 시야 사진 자체는 담지 않았다.
    무대 틀의 크기: 전용석, 공연장 무대공간 구성요소의 특성에 관한 연구, 한국실내디자인학회논문집 25(4), 2016. https://doi.org/10.14774/JKIID.2016.25.4.068
-2. 3D 그리기 (vendor/three.js): three.js 0.180.0, MIT. vendor/three.LICENSE
-3. 무대 장치와 배우 모형은 이 페이지를 위해 직접 만든 것이다. 실제 공연의 무대가 아니다
-4. 화면 글꼴 (SIL Open Font License 1.1)
+   콘서트홀: Nagata Acoustics가 공개한 롯데콘서트홀의 도면과 음향 제원, 예술의전당의 공식 좌석표에서 좌표와 값만 옮겼다
+2. 연주 (music.js)
+   A Multi-channel Anechoic Orchestra Recording of Beethoven's Symphony No. 8 op. 93: Audio Recordings and Accompanying Data. Christoph Böhm, David Ackermann, Stefan Weinzierl (TU Berlin, 2021). https://doi.org/10.14279/depositonce-6729.2
+   연주 Orchester Wiener Akademie, 지휘 Martin Haselböck. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+   고친 것: 1악장의 처음 24초를 잘라 악기 61개를 열 무리로 합치고 mp3로 바꿨다. 화면에서 자리마다의 울림을 입혀 들려준다. 원작자가 이 페이지를 보증하는 것은 아니다
+   논문: J. Audio Eng. Soc. 68(12), 977-984. https://doi.org/10.17743/jaes.2020.0056
+3. 3D 그리기 (vendor/three.js): three.js 0.180.0, MIT. vendor/three.LICENSE
+4. 무대 장치와 배우 모형은 이 페이지를 위해 직접 만든 것이다. 실제 공연의 무대가 아니다
+5. 화면 글꼴 (SIL Open Font License 1.1)
    fonts/Body-*.woff2: IBM Corp.의 한글 글꼴에서 쓰는 글자만 남기고 이름을 바꾼 것
    Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
 
