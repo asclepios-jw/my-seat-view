@@ -11,11 +11,15 @@ function block(H, near, e, x, d, z, E) {
   const L = e.d - d, at = q => (e.d - q) / L, X = q => e.x + (x - e.x) * at(q), Z = q => e.z + (z - e.z) * at(q);
   if (d < 0 && (Math.abs(X(0)) > H.w / 2 || Z(0) > H.h || Z(0) < -.02)) return 'frame'; const ap = apron(H, e); if (d < ap && ap < e.d && Z(ap) < -.03) return 'edge';
   for (const [f, slab, rail, under, top] of H.balc) { if (!E || f < e.f) continue; const g = f === e.f ? rail : slab; let q = Math.min(e.d, E[f](e.x) - g); for (let i = 0; i < 4; i++) q = Math.min(e.d, E[f](X(q)) - g); if (q >= e.d - .05) continue; if (f === e.f ? Z(q) < top : Z(q) > under) return f === e.f ? 'rail' : 'over'; }
-  for (const s of near) { const t = at(s.d); if (t <= 0 || t >= 1) continue; const dz = Z(s.d) - s.z; if (dz < TOP && Math.abs(X(s.d) - s.x) < HEAD) return 'head'; } return '';
+  for (const s of near) { const t = at(s.d); if (t <= 0 || t >= 1) continue; const dz = Z(s.d) - s.z; if (dz < TOP + (s.up || 0) && Math.abs(X(s.d) - s.x) < HEAD) return 'head'; } return '';
 }
-function look(H, S, e, E = H.E ||= edges(H, S)) {
+// 키: 앉은키는 키의 절반 남짓이라, 키가 1cm 다르면 눈과 정수리가 0.52cm 다르다고 본다. 기준은 167cm
+const STATURE = 167, sit = cm => (cm - STATURE) * .0052;
+const ahead = (S, e) => S.filter(s => s.f === e.f && s.r.startsWith('OP') === e.r.startsWith('OP') && e.d - s.d > .5 && e.d - s.d < 1.7 && Math.abs(s.x - e.x * (s.d / e.d)) < .75).map(s => s.i); // 바로 앞줄에서 내 앞에 앉은 한두 사람
+function look(H, S, e0, E = H.E ||= edges(H, S), who = {}) { // who: me 내 키, up 앞사람 키(cm), gone 앞자리가 빔
+  const e = who.me ? { ...e0, z: e0.z + sit(who.me) } : e0, A = who.up || who.gone ? new Set(ahead(S, e0)) : null; if (A) S = who.gone ? S.filter(s => !A.has(s.i)) : S.map(s => A.has(s.i) ? { ...s, up: sit(who.up) } : s);
   const near = S.filter(s => s.f === e.f && s.r.startsWith('OP') === e.r.startsWith('OP') && s.d < e.d - .5 && s.d > e.d - 9 && Math.abs(s.x - e.x * (s.d / e.d)) < 6), P = spots(H), q = { feet: 0, face: 0, head: 0, frame: 0, rail: 0, over: 0, edge: 0 };
   for (const [x, d] of P) { const a = block(H, near, e, x, d, .08, E); a ? q[a]++ : q.feet++; if (!block(H, near, e, x, d, 1.55, E)) q.face++; } const n = P.length, D = Math.hypot(e.x, e.d + 2, e.z - 1.5); // 무대 안쪽 2m에 선 배우의 얼굴까지
   return { feet: q.feet / n, face: q.face / n, why: Object.fromEntries(['head', 'frame', 'rail', 'over', 'edge'].map(k => [k, q[k] / n])), dist: D, down: Math.atan2(e.z - 1.5, Math.hypot(e.x, e.d + 2)) * 180 / Math.PI, side: Math.atan2(Math.abs(e.x), e.d + 2) * 180 / Math.PI, thumb: .22 / D * .6 * 1000, top: !block(H, [], e, 0, -1, Math.min(H.h - .5, 8), E) };
 }
-if (typeof module !== 'undefined') module.exports = { edges, apron, list, look, block, spots };
+if (typeof module !== 'undefined') module.exports = { ahead, sit, edges, apron, list, look, block, spots };
