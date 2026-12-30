@@ -9,9 +9,10 @@
 <body>
 <header><h1>내 자리의 무대</h1><p id="say" aria-live="polite"></p></header>
 <div id="hall" role="group" aria-label="극장"></div>
-<section id="stage"><canvas id="view" tabindex="0" role="img" aria-labelledby="say"></canvas><p id="tip">끌면 고개를 돌립니다</p></section>
+<section id="stage"><canvas id="view" tabindex="0" role="img" aria-labelledby="say"></canvas><p id="la" class="tag" hidden></p><p id="lb" class="tag" hidden></p><p id="tip">끌면 고개를 돌립니다</p></section>
 <div id="listen" data-only="concert" hidden><div><button type="button" id="play">들어 보기</button><div id="jump" role="group" aria-label="자리 바로 가기"><button type="button" data-j="front">맨 앞줄</button><button type="button" data-j="mid">1층 가운데</button><button type="button" data-j="left">왼쪽 앞</button><button type="button" data-j="far">맨 위층 끝</button><button type="button" data-j="behind">무대 뒤</button></div></div><div><button type="button" id="solo">하나만 듣기</button><div id="parts" role="group" aria-label="들을 악기"></div></div><p>이어폰을 끼고 들으십시오. 듣는 동안 자리를 바꾸면 소리가 따라 옮겨 갑니다.</p></div>
 <div id="bar"><div role="group" aria-label="공연" id="show" data-only="stage"><button type="button" data-g="musical">뮤지컬</button><button type="button" data-g="ballet">발레</button><button type="button" data-g="play">연극</button></div><div role="group" aria-label="눈" id="zoom"><button type="button" data-z="1">맨눈</button><button type="button" data-z="3">오페라글라스 3배</button><button type="button" data-z="8">쌍안경 8배</button></div></div>
+<div id="pair"><button type="button" id="pin" aria-pressed="false"></button><div id="ab" role="group" aria-label="어느 자리의 소리를 들을까" hidden><button type="button" data-e="pin">붙잡은 자리로 듣기</button><button type="button" data-e="now">지금 자리로 듣기</button></div><p id="vs" aria-live="polite" hidden></p></div>
 <main>
   <section id="map"><h2>자리를 눌러 보십시오</h2><div id="tint" data-only="stage" role="group" aria-label="색으로 볼 것"></div><div id="ctint" data-only="concert" role="group" aria-label="색으로 볼 것" hidden></div><div id="floors"></div><p id="legend"></p></section>
   <aside><h2 id="seat"></h2><dl id="facts"></dl><p id="why"></p><p id="src"></p></aside>
