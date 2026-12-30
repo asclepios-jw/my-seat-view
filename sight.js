@@ -22,4 +22,13 @@ function look(H, S, e0, E = H.E ||= edges(H, S), who = {}) { // who: me 내 키,
   for (const [x, d] of P) { const a = block(H, near, e, x, d, .08, E); a ? q[a]++ : q.feet++; if (!block(H, near, e, x, d, 1.55, E)) q.face++; } const n = P.length, D = Math.hypot(e.x, e.d + 2, e.z - 1.5); // 무대 안쪽 2m에 선 배우의 얼굴까지
   return { feet: q.feet / n, face: q.face / n, why: Object.fromEntries(['head', 'frame', 'rail', 'over', 'edge'].map(k => [k, q[k] / n])), dist: D, down: Math.atan2(e.z - 1.5, Math.hypot(e.x, e.d + 2)) * 180 / Math.PI, side: Math.atan2(Math.abs(e.x), e.d + 2) * 180 / Math.PI, thumb: .22 / D * .6 * 1000, top: !block(H, [], e, 0, -1, Math.min(H.h - .5, 8), E) };
 }
-if (typeof module !== 'undefined') module.exports = { ahead, sit, edges, apron, list, look, block, spots };
+// 자리 찾기: 바라는 것마다 0~1로 매기고, 고른 것들의 기하 평균을 낸다(하나라도 나쁘면 낮아진다)
+const lim = v => Math.max(.01, Math.min(1, v)), WANT = {
+  near: r => lim(1 - (r.dist - 7) / 25),                                  // 배우의 표정: 7m면 1, 32m면 0
+  clear: r => lim((r.feet + r.face) / 2),                                  // 앞이 가리지 않음
+  front: r => lim(1 - r.side / 40),                                        // 정면
+  whole: (r, H) => { const a = 2 * Math.atan(H.w / 2 / Math.max(1, r.dist - 2)) * 180 / Math.PI; return lim((a > 50 ? 1 - (a - 50) / 45 : 1) * (r.down < 4 ? .5 + Math.max(0, r.down + 4) / 16 : r.down > 25 ? 1 - (r.down - 25) / 20 : 1) * (r.top ? 1 : .6)); } }; // 무대 전체: 무대 너비가 50도 안에 들고, 조금 내려다보고, 위가 잘리지 않음
+const fitness = (r, H, want) => want.length ? Math.exp(want.reduce((a, k) => a + Math.log(WANT[k](r, H)), 0) / want.length) : 0;
+// 좋은 순서로 고르되 서로 떨어진 자리만: 같은 층에서 세 줄, 여덟 자리 안이면 하나로 친다
+function best(S, R, H, want, fl, n = 5) { const o = []; for (const [s, v] of S.filter(s => !fl || s.f === fl).map(s => [s, fitness(R[s.i], H, want)]).sort((a, b) => b[1] - a[1])) { if (o.some(([q]) => q.f === s.f && Math.abs(q.d - s.d) < 2.8 && Math.abs(q.x - s.x) < 4.4)) continue; o.push([s, v]); if (o.length === n) break; } return o; }
+if (typeof module !== 'undefined') module.exports = { WANT, fitness, best, ahead, sit, edges, apron, list, look, block, spots };
